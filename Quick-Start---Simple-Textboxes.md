@@ -2,7 +2,6 @@ It's always best to start by using the simple and static pdDialogue class. This 
 
 Here's an example on how to say Hello World using pdDialogue:
 
-
 ```
 import "CoreLibs/object"
 import "CoreLibs/graphics"
