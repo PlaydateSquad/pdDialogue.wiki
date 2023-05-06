@@ -10,7 +10,7 @@ If you want to support us, then please consider supporting our playdate games:
 
 ## Table of Contents
 
-[Getting started / How to create your first textboxes](https://github.com/PizzaFuel/pdDialogue/wiki/Functions-Explained)
+[Getting started / How to create your first textboxes](https://github.com/PizzaFuel/pdDialogue/wiki/Quick-Start:-Creating-Simple-Textboxes)
 
 [Detailed functionality](https://github.com/PizzaFuel/pdDialogue/wiki/Functions-Explained)
 
