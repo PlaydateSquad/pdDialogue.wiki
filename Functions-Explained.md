@@ -12,7 +12,7 @@ If you want a simple introduction to these classes, then check out the [Quick St
 
 These functions are the easiest way to use the library.
 
-### function pdDialogue.say(text, config)
+### pdDialogue.say(text, config)
 
 This function will display a dialogue box with the given text. The dialogue box will be automatically closed when the text is finished. It has the following parameters:
 * `text`: the text to display
@@ -20,17 +20,17 @@ This function will display a dialogue box with the given text. The dialogue box 
 
 The function will return the `pdDialogue.DialogueBox`.
 
-### function pdDialogue.update()
+### pdDialogue.update()
 
 This function updates and draws the current dialogue box created with `pdDialogue.say`. It should be called in `playdate.update`.
 
-### function pdDialogue.setup(config)
+### pdDialogue.setup(config)
 
 This function lets you set up a group of defaults that the `pdDialogue.say` dialogue box will use. It uses the same keys as the `pdDialogue.set` function (see below).
 
 The function will return the previous values of the config.
 
-### function pdDialogue.set(key, value)
+### pdDialogue.set(key, value)
 
 This function lets you set a single default value that the `pdDialogue.say` dialogue box will use. It uses the keys available in the pdDialogue.DialogueBox_KeyValueMap, which include the values `width`, `height`, `x`, `y`, `padding`, `font`, `fontFamily`, `nineSlice`, and `speed` as well as the functions `drawBackground`, `drawText`, `drawPrompt`, `onOpen`, `onPageComplete`, `onDialogueComplete`, and `onClose`.
 
@@ -40,7 +40,7 @@ The function will return the previous value of the key.
 
 These functions are used internally by the library, but can be used by the user to pre-wrap text or to create custom dialogue boxes.
 
-### function pdDialogue.process(text, width, height, [font])  
+### pdDialogue.process(text, width, height, [font])  
 
 Given a string of text, width, and height, this function will return an array of wrapped, paginated strings. It has the following parameters:
 * `text`: the text to wrap and paginate
@@ -48,7 +48,7 @@ Given a string of text, width, and height, this function will return an array of
 * `height`: the height in pixels to paginate the text to
 * `font`: the font to use when wrapping the text (optional)
 
-### function pdDialogue.wrap(lines, width, [font])  
+### pdDialogue.wrap(lines, width, [font])  
 
 Given an array of lines, this function will return an array of lines that are wrapped to the given width. It has the following parameters:
 * `lines`: an array of lines to wrap
@@ -57,7 +57,7 @@ Given an array of lines, this function will return an array of lines that are wr
 
 The function will return an array of strings.
 
-### function pdDialogue.window(text, startIndex, height, [font])  
+### pdDialogue.window(text, startIndex, height, [font])  
 
 Given an array of pre-wrapped strings, this function will return an array of lines that fit within the given height. It has the following parameters:
 * `text`: an array of pre-wrapped strings
@@ -67,15 +67,15 @@ Given an array of pre-wrapped strings, this function will return an array of lin
 
 The function will return a single string with newlines.
 
-### function pdDialogue.paginate(lines, height, [font])  
+### pdDialogue.paginate(lines, height, [font])  
 
 Given an array of pre-wrapped strings, this function will return an array of pages that fit within the given height. It has the following parameters:
 * `text`: an array of pre-wrapped strings
 * `height`: the height in pixels to fit the lines within
 * `font`: the font to use calculating text height (optional)
 
-### function pdDialogue.getRows(height, font)  
-### function pdDialogue.getRowsf(height, font)  
+### pdDialogue.getRows(height, font)  
+### pdDialogue.getRowsf(height, font)  
 
 # pdDialogueBox
 
