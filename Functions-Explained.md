@@ -8,12 +8,56 @@ If you want a simple introduction to these classes, then check out the [Quick St
 
 # pdDialogue
 
-function pdDialogue.wrap(lines, width, font)  
-function pdDialogue.window(text, startIndex, height, font)  
-function pdDialogue.paginate(lines, height, font)  
-function pdDialogue.process(text, width, height, font)  
-function pdDialogue.getRows(height, font)  
-function pdDialogue.getRowsf(height, font)  
+## Main User Functions
+
+These functions are the easiest way to use the library.
+
+### function pdDialogue.say(text, config)
+
+This function will display a dialogue box with the given text. The dialogue box will be automatically closed when the text is finished.  
+It has the following parameters:
+* `text`: the text to display
+* `config`: a table of configuration options (see below)
+
+### function pdDialogue.update()
+
+This function updates and draws the current dialogue box created with `pdDialogue.say`. It should be called in `playdate.update`.
+
+### function pdDialogue.setup(config)
+
+This function lets you set up a group of defaults that the `pdDialogue.say` dialogue box will use. It uses the same keys as the `pdDialogue.set` function (see below).ow).
+
+### function pdDialogue.set(key, value)
+
+This function lets you set a single default value that the `pdDialogue.say` dialogue box will use. It uses the keys available in the pdDialogue.DialogueBox_KeyValueMap:
+* width
+* height
+* x
+* y
+* padding
+* font
+* fontFamily
+* nineSlice
+* speed
+* drawBackground
+* drawText
+* drawPrompt
+* onOpen
+* onPageComplete
+* onDialogueComplete
+* onClose
+
+### Utility Functions
+
+### function pdDialogue.wrap(lines, width, font)  
+
+Given a list of lines, this function will return a list of lines that are wrapped to the given width.
+
+### function pdDialogue.window(text, startIndex, height, font)  
+### function pdDialogue.paginate(lines, height, font)  
+### function pdDialogue.process(text, width, height, font)  
+### function pdDialogue.getRows(height, font)  
+### function pdDialogue.getRowsf(height, font)  
 
 # pdDialogueBox
 
