@@ -89,17 +89,62 @@ Like `pdDialogue.getRows`, but returns a float.
 ## Class Methods
 
 ### pdDialogueBox:init([text], width, height, [font])  
+
+Create a new instance of `pdDialogueBox`. It has the following parameters:
+* `text`: the text to display (optional, to leave out pass `nil`)
+* `width`: the width of the text in pixels (excluding padding)
+* `height`: the height of the text in pixels (excluding padding)
+* `font`: the font to use when displaying the text (optional)
+
 ### pdDialogueBox:asSprite()  
+
+Get the dialogue box instance as a sprite (`pdDialogueSprite`).
+
 ### pdDialogueBox:enable()  
+
+Enable the dialogue box. This will allow it to be updated and drawn.
+
 ### pdDialogueBox:disable()  
+
+Disable the dialogue box. This will prevent it from being updated and drawn.
+
 ### pdDialogueBox:draw(x, y)  
+
+Draw the dialogue box at the given position. It has the following parameters:
+
 ### pdDialogueBox:update()  
+
+Update the dialogue box. This should be called in `playdate.update`.
+
 ### pdDialogueBox:restartDialogue()  
+
+Restart the dialogue box from the beginning.
+
 ### pdDialogueBox:finishDialogue()  
+
+Skip dialogue to the end of the text.
+
 ### pdDialogueBox:restartLine()  
+
+Restart the current line of dialogue.
+
 ### pdDialogueBox:finishLine()  
+
+Skip to the end of the current line of dialogue.
+
 ### pdDialogueBox:previousPage()  
+
+Move to the previous page (from `pdDialogue.paginate`) of the dialogue.
+
 ### pdDialogueBox:nextPage()  
+
+Move to the next page (from `pdDialogue.paginate`) of the dialogue.
+
+### pdDialogueBox:getInputHandlers()  
+
+Return a set of input handlers that will control the dialogue box. It should be added to the input stack with `playdate.input.pushHandlers`. It has the same behavior as Breath of the Wild's dialogue box:
+* `A`: speed up text if incomplete, else advance to the next page or line
+* `B`: skip to the end of the current page, else advance to the next page *and* skip to end of that line
 
 ## Properties
 
@@ -122,7 +167,6 @@ Like `pdDialogue.getRows`, but returns a float.
 
 ## Overriding Behavior
 
-### pdDialogueBox:getInputHandlers()  
 ### pdDialogueBox:drawBackground(x, y)  
 ### pdDialogueBox:drawText(x, y, text)  
 ### pdDialogueBox:drawPrompt(x, y)  
