@@ -14,27 +14,45 @@ These functions are the easiest way to use the library.
 
 ### pdDialogue.say(text, config)
 
-This function will display a dialogue box with the given text. The dialogue box will be automatically closed when the text is finished. It has the following parameters:
+Show a dialogue box with the given text. It handles inputs and automatically closes when the text is finished. It has the following parameters:
 * `text`: the text to display
 * `config`: a table of configuration options (see below)
 
-The function will return the `pdDialogue.DialogueBox`.
+The function returns the `pdDialogue.DialogueBox`.
 
 ### pdDialogue.update()
 
-This function updates and draws the current dialogue box created with `pdDialogue.say`. It should be called in `playdate.update`.
+Updates and draws the current dialogue box created with `pdDialogue.say`. You should call this in `playdate.update`.
 
 ### pdDialogue.setup(config)
 
-This function lets you set up a group of defaults that the `pdDialogue.say` dialogue box will use. It uses the same keys as the `pdDialogue.set` function (see below).
+Lets you set defaults that the `pdDialogue.say` dialogue box uses. It uses the same keys as the `pdDialogue.set` function (see below).
 
-The function will return the previous values of the config.
+The function returns the previous values of the config.
 
 ### pdDialogue.set(key, value)
 
-This function lets you set a single default value that the `pdDialogue.say` dialogue box will use. It uses the keys available in the pdDialogue.DialogueBox_KeyValueMap, which include the values `width`, `height`, `x`, `y`, `padding`, `font`, `fontFamily`, `nineSlice`, and `speed` as well as the functions `drawBackground`, `drawText`, `drawPrompt`, `onOpen`, `onPageComplete`, `onDialogueComplete`, and `onClose`.
+Set a single default value that the `pdDialogue.say` dialogue box uses. The available keys are in the pdDialogue.DialogueBox_KeyValueMap table, which include the values:
+* `width`
+* `height`
+* `x`
+* `y`
+* `padding`
+* `font`
+* `fontFamily`
+* `nineSlice`
+* `speed`
 
-The function will return the previous value of the key.
+It also includes the functions:
+* `drawBackground`
+* `drawText`
+* `drawPrompt`
+* `onOpen`
+* `onPageComplete`
+* `onDialogueComplete`
+* `onClose`
+
+You can read more about these in the `pdDialogueBox` class. The function returns the previous value of the key.
 
 ## Utility Functions
 
@@ -42,7 +60,7 @@ These functions are used internally by the library, but can be used by the user 
 
 ### pdDialogue.process(text, width, height, [font])  
 
-Given a string of text, width, and height, this function will return an array of wrapped, paginated strings. It has the following parameters:
+Given a string of text, width, and height, this function returns an array of wrapped, paginated strings. It has the following parameters:
 * `text`: the text to wrap and paginate
 * `width`: the width in pixels to wrap the text to
 * `height`: the height in pixels to paginate the text to
@@ -50,33 +68,33 @@ Given a string of text, width, and height, this function will return an array of
 
 ### pdDialogue.wrap(lines, width, [font])  
 
-Given an array of lines, this function will return an array of lines that are wrapped to the given width. It has the following parameters:
+Given an array of lines, this function returns an array of lines that are wrapped to the given width. It has the following parameters:
 * `lines`: an array of lines to wrap
 * `width`: the width to wrap the lines to
 * `font`: the font to use when wrapping the lines (optional)
 
-The function will return an array of strings.
+The function returns an array of strings.
 
 ### pdDialogue.window(text, startIndex, height, [font])  
 
-Given an array of pre-wrapped strings, this function will return an array of lines that fit within the given height. It has the following parameters:
+Given an array of pre-wrapped strings, this function returns an array of lines that fit within the given height. It has the following parameters:
 * `text`: an array of pre-wrapped strings
 * `startIndex`: the index of the first line to include (can be a float)
 * `height`: the height in pixels to fit the lines within
 * `font`: the font to use calculating text height (optional)
 
-The function will return a single string with newlines.
+The function returns a single string with newlines.
 
 ### pdDialogue.paginate(lines, height, [font])  
 
-Given an array of pre-wrapped strings, this function will return an array of pages that fit within the given height. It has the following parameters:
+Given an array of pre-wrapped strings, this function returns an array of pages that fit within the given height. It has the following parameters:
 * `text`: an array of pre-wrapped strings
 * `height`: the height in pixels to fit the lines within
 * `font`: the font to use calculating text height (optional)
 
 ### pdDialogue.getRows(height, [font])  
 
-Given a height and font, this function will return the number of rows that can fit within the given height. It has the following parameters:
+Given a height and font, this function returns the number of rows (`floor`'d) that can fit within the given height. It has the following parameters:
 * `height`: the height in pixels to fit the lines within
 * `font`: the font to use calculating text height (optional)
 
@@ -100,51 +118,22 @@ Create a new instance of `pdDialogueBox`. It has the following parameters:
 
 Get the dialogue box instance as a sprite (`pdDialogueSprite`).
 
-### pdDialogueBox:enable()  
-
-Enable the dialogue box. This will allow it to be updated and drawn.
-
-### pdDialogueBox:disable()  
-
-Disable the dialogue box. This will prevent it from being updated and drawn.
-
-### pdDialogueBox:draw(x, y)  
-
-Draw the dialogue box at the given position. It has the following parameters:
-
 ### pdDialogueBox:update()  
 
 Update the dialogue box. This should be called in `playdate.update`.
 
-### pdDialogueBox:restartDialogue()  
+### pdDialogueBox:draw(x, y)  
 
-Restart the dialogue box from the beginning.
-
-### pdDialogueBox:finishDialogue()  
-
-Skip dialogue to the end of the text.
-
-### pdDialogueBox:restartLine()  
-
-Restart the current line of dialogue.
-
-### pdDialogueBox:finishLine()  
-
-Skip to the end of the current line of dialogue.
-
-### pdDialogueBox:previousPage()  
-
-Move to the previous page (from `pdDialogue.paginate`) of the dialogue.
-
-### pdDialogueBox:nextPage()  
-
-Move to the next page (from `pdDialogue.paginate`) of the dialogue.
+Draw the dialogue box at the given position with the top left corner at `x`, `y`.
 
 ### pdDialogueBox:getInputHandlers()  
 
 Return a set of input handlers that will control the dialogue box. It should be added to the input stack with `playdate.input.pushHandlers`. It has the same behavior as Breath of the Wild's dialogue box:
 * `A`: speed up text if incomplete, else advance to the next page or line
 * `B`: skip to the end of the current page, else advance to the next page *and* skip to end of that line
+
+### pdDialogueBox:enable()  
+### pdDialogueBox:disable()  
 
 ## Properties
 
@@ -167,38 +156,83 @@ Return a set of input handlers that will control the dialogue box. It should be 
 
 ## Overriding Behavior
 
+The drawing functions are passed the `x`, `y` position of the top left of the box.
+
 ### pdDialogueBox:drawBackground(x, y)  
+
+Draw the background of the dialogue box at the given position. The default implementation draws a nine slice if set, else draws a white rectangle with black outline.
+
 ### pdDialogueBox:drawText(x, y, text)  
+
+Draw the current text. If `self.font` is a font family it'll draw with the family, else if `self.font` is not nil it'll draw the current font, else it uses the current set font.
+
 ### pdDialogueBox:drawPrompt(x, y)  
+
+Draw the "continue" prompt, be default it draws the `A` button icon.
+
 ### pdDialogueBox:onOpen()  
+
+Called when the dialogue box is opened. Does nothing by default.
+
 ### pdDialogueBox:onPageComplete()  
+
+Called when the dialogue box finishes a page. Does nothing by default.
+
 ### pdDialogueBox:onDialogueComplete()  
+
+Called when the dialogue box finishes. Does nothing by default.
+
 ### pdDialogueBox:onClose()  
+
+Called when the dialogue box closes. Does nothing by default.
 
 ## Utility Functions
 
 ### pdDialogueBox.buttonPrompt(x, y)  
-### pdDialogueBox.arrowPrompt(x, y, color)  
+
+Draw the `A` button icon at the given position.
+
+### pdDialogueBox.arrowPrompt(x, y, [color])  
+
+Draw a `▼` symbol at the given position with the color (black if omitted)
 
 # pdPortraitDialogueBox
 
 ## Class Methods
 
+pdPortraitDialogueBox is a subclass of `pdDialogueBox` and has all the same methods.
+
 ### pdPortraitDialogueBox:init(name, drawable, [text], width, height, [font])  
-### pdPortraitDialogueBox:draw(x, y)  
+
+Create a new instance of `pdPortraitDialogueBox`. It has the following parameters:
+* `name`: the name of the character
+* `drawable`: the sprite, animation loop, image table, or sprite to use for the character's portrait
+* `text`: the text to display (optional, to leave out pass `nil`)
+* `width`: the width of the text in pixels (excluding padding)
+* `height`: the height of the text in pixels (excluding padding)
+* `font`: the font to use when displaying the text (optional)
 
 ## Properties
 
 ### pdPortraitDialogueBox:setAlignment(alignment)  
 ### pdPortraitDialogueBox:getAlignment()  
 
-## Utility Functions
+## Overriding Behavior
 
-### pdPortraitDialogueBox:drawBackground(x, y)  
 ### pdPortraitDialogueBox:drawPortrait(x, y)  
+
+Draw the portrait  for the dialogue box. The default implementation draws a background (either a nine slice or a white rectangle with black outline), then draws the portrait, then draws the name. This is called in `pdPortraitDialogueBox:drawBackground`.
 
 # pdDialogueSprite
 
 ### pdDialogueSprite:init(dialogue)  
+
+Create a sprite that has the dimensions of the provided dialogue box. `dialogue` parameter must be an instance of or subclass `pdDialogueBox`.
+
 ### pdDialogueSprite:add()  
+
+Add the sprite so it can be drawn and updated with `gfx.sprite.update()`.
+
 ### pdDialogueSprite:update()  
+
+Update the sprite, called automatically if sprite is added.
