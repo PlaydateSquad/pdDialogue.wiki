@@ -137,22 +137,30 @@ Return a set of input handlers that will control the dialogue box. It should be 
 
 ## Properties
 
-### pdDialogueBox:setText(text)  
-### pdDialogueBox:getText()  
-### pdDialogueBox:setPages(pages)  
-### pdDialogueBox:getPages()  
-### pdDialogueBox:setWidth(width)  
-### pdDialogueBox:getWidth()  
-### pdDialogueBox:setHeight(height)  
-### pdDialogueBox:getHeight()  
-### pdDialogueBox:setPadding(padding)  
-### pdDialogueBox:getPadding()  
-### pdDialogueBox:setFont(font)  
-### pdDialogueBox:getFont()  
-### pdDialogueBox:setNineSlice(nineSlice)  
-### pdDialogueBox:getNineSlice()  
-### pdDialogueBox:setSpeed(speed)  
-### pdDialogueBox:getSpeed()  
+These should be self-explanatory. The setters should always be used, but in most cases you should be able to use `.property` to get the value.
+
+#### pdDialogueBox:setText(text)  
+
+Sets the text, wrapping and paginating it, and restarts the dialogue. The text should be a single string. The default implementation uses `pdDialogue.process` to wrap and paginate the text.
+
+#### pdDialogueBox:getText()  
+#### pdDialogueBox:setPages(pages)  
+
+Set the pages for the text and restarts the dialogue.
+
+#### pdDialogueBox:getPages()  
+#### pdDialogueBox:setWidth(width)  
+#### pdDialogueBox:getWidth()  
+#### pdDialogueBox:setHeight(height)  
+#### pdDialogueBox:getHeight()  
+#### pdDialogueBox:setPadding(padding)  
+#### pdDialogueBox:getPadding()  
+#### pdDialogueBox:setFont(font)  
+#### pdDialogueBox:getFont()  
+#### pdDialogueBox:setNineSlice(nineSlice)  
+#### pdDialogueBox:getNineSlice()  
+#### pdDialogueBox:setSpeed(speed)  
+#### pdDialogueBox:getSpeed()  
 
 ## Overriding Behavior
 
