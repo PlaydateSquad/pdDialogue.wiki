@@ -88,7 +88,7 @@ Like `pdDialogue.getRows`, but returns a float.
 
 ## Class Methods
 
-### pdDialogueBox:init(text, width, height, font)  
+### pdDialogueBox:init([text], width, height, [font])  
 ### pdDialogueBox:asSprite()  
 ### pdDialogueBox:enable()  
 ### pdDialogueBox:disable()  
@@ -140,7 +140,7 @@ Like `pdDialogue.getRows`, but returns a float.
 
 ## Class Methods
 
-### pdPortraitDialogueBox:init(name, drawable, text, width, height, font)  
+### pdPortraitDialogueBox:init(name, drawable, [text], width, height, [font])  
 ### pdPortraitDialogueBox:draw(x, y)  
 
 ## Properties
