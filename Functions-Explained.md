@@ -74,61 +74,87 @@ Given an array of pre-wrapped strings, this function will return an array of pag
 * `height`: the height in pixels to fit the lines within
 * `font`: the font to use calculating text height (optional)
 
-### pdDialogue.getRows(height, font)  
+### pdDialogue.getRows(height, [font])  
+
+Given a height and font, this function will return the number of rows that can fit within the given height. It has the following parameters:
+* `height`: the height in pixels to fit the lines within
+* `font`: the font to use calculating text height (optional)
+
 ### pdDialogue.getRowsf(height, font)  
+
+Like `pdDialogue.getRows`, but returns a float.
 
 # pdDialogueBox
 
-function pdDialogueBox.buttonPrompt(x, y)  
-function pdDialogueBox.arrowPrompt(x, y, color)  
-function pdDialogueBox:init(text, width, height, font)  
-function pdDialogueBox:asSprite()  
-function pdDialogueBox:getInputHandlers()  
-function pdDialogueBox:enable()  
-function pdDialogueBox:disable()  
-function pdDialogueBox:setText(text)  
-function pdDialogueBox:getText()  
-function pdDialogueBox:setPages(pages)  
-function pdDialogueBox:getPages()  
-function pdDialogueBox:setWidth(width)  
-function pdDialogueBox:getWidth()  
-function pdDialogueBox:setHeight(height)  
-function pdDialogueBox:getHeight()  
-function pdDialogueBox:setPadding(padding)  
-function pdDialogueBox:getPadding()  
-function pdDialogueBox:setFont(font)  
-function pdDialogueBox:getFont()  
-function pdDialogueBox:setNineSlice(nineSlice)  
-function pdDialogueBox:getNineSlice()  
-function pdDialogueBox:setSpeed(speed)  
-function pdDialogueBox:getSpeed()  
-function pdDialogueBox:restartDialogue()  
-function pdDialogueBox:finishDialogue()  
-function pdDialogueBox:restartLine()  
-function pdDialogueBox:finishLine()  
-function pdDialogueBox:previousPage()  
-function pdDialogueBox:nextPage()  
-function pdDialogueBox:drawBackground(x, y)  
-function pdDialogueBox:drawText(x, y, text)  
-function pdDialogueBox:drawPrompt(x, y)  
-function pdDialogueBox:draw(x, y)  
-function pdDialogueBox:onOpen()  
-function pdDialogueBox:onPageComplete()  
-function pdDialogueBox:onDialogueComplete()  
-function pdDialogueBox:onClose()  
-function pdDialogueBox:update()  
+## Class Methods
+
+### pdDialogueBox:init(text, width, height, font)  
+### pdDialogueBox:asSprite()  
+### pdDialogueBox:enable()  
+### pdDialogueBox:disable()  
+### pdDialogueBox:draw(x, y)  
+### pdDialogueBox:update()  
+### pdDialogueBox:restartDialogue()  
+### pdDialogueBox:finishDialogue()  
+### pdDialogueBox:restartLine()  
+### pdDialogueBox:finishLine()  
+### pdDialogueBox:previousPage()  
+### pdDialogueBox:nextPage()  
+
+## Properties
+
+### pdDialogueBox:setText(text)  
+### pdDialogueBox:getText()  
+### pdDialogueBox:setPages(pages)  
+### pdDialogueBox:getPages()  
+### pdDialogueBox:setWidth(width)  
+### pdDialogueBox:getWidth()  
+### pdDialogueBox:setHeight(height)  
+### pdDialogueBox:getHeight()  
+### pdDialogueBox:setPadding(padding)  
+### pdDialogueBox:getPadding()  
+### pdDialogueBox:setFont(font)  
+### pdDialogueBox:getFont()  
+### pdDialogueBox:setNineSlice(nineSlice)  
+### pdDialogueBox:getNineSlice()  
+### pdDialogueBox:setSpeed(speed)  
+### pdDialogueBox:getSpeed()  
+
+## Overriding Behavior
+
+### pdDialogueBox:getInputHandlers()  
+### pdDialogueBox:drawBackground(x, y)  
+### pdDialogueBox:drawText(x, y, text)  
+### pdDialogueBox:drawPrompt(x, y)  
+### pdDialogueBox:onOpen()  
+### pdDialogueBox:onPageComplete()  
+### pdDialogueBox:onDialogueComplete()  
+### pdDialogueBox:onClose()  
+
+## Utility Functions
+
+### pdDialogueBox.buttonPrompt(x, y)  
+### pdDialogueBox.arrowPrompt(x, y, color)  
 
 # pdPortraitDialogueBox
 
-function pdPortraitDialogueBox:init(name, drawable, text, width, height, font)  
-function pdPortraitDialogueBox:setAlignment(alignment)  
-function pdPortraitDialogueBox:getAlignment()  
-function pdPortraitDialogueBox:draw(x, y)  
-function pdPortraitDialogueBox:drawBackground(x, y)  
-function pdPortraitDialogueBox:drawPortrait(x, y)  
+## Class Methods
+
+### pdPortraitDialogueBox:init(name, drawable, text, width, height, font)  
+### pdPortraitDialogueBox:draw(x, y)  
+
+## Properties
+
+### pdPortraitDialogueBox:setAlignment(alignment)  
+### pdPortraitDialogueBox:getAlignment()  
+
+## Utility Functions
+
+### pdPortraitDialogueBox:drawBackground(x, y)  
+### pdPortraitDialogueBox:drawPortrait(x, y)  
 
 # pdDialogueSprite
 
-function pdDialogueSprite:init(dialogue)  
-function pdDialogueSprite:add()  
-function pdDialogueSprite:update()  
+### pdDialogueSprite:init(dialogue)  
+### pdDialogueSprite:add()  
+### pdDialogueSprite:update()  
