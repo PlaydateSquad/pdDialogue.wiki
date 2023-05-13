@@ -14,6 +14,6 @@ If you want to support us, then please consider supporting our playdate games:
 
 [Detailed functionality](https://github.com/PizzaFuel/pdDialogue/wiki/Functions-Explained)
 
-[Games using pdDialogue](https://github.com/PizzaFuel/pdDialogue/wiki/Quick-Start:-Creating-Simple-Textboxes)
+[Games using pdDialogue](https://github.com/PizzaFuel/pdDialogue/wiki/Games-using-pdDialogue)
 
 [Example projects using pdDialogue](https://github.com/PizzaFuel/pdDialogue/tree/main/Examples)
