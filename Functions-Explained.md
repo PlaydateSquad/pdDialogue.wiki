@@ -173,7 +173,8 @@ These should be self-explanatory. The setters should always be used, but in most
 
 #### pdDialogueBox:setText(text)  
 
-Sets the text, wrapping and paginating it, and restarts the dialogue. The text should be a single string. The default implementation uses `pdDialogue.process` to wrap and paginate the text.
+Sets the text, wrapping and paginating it, and restarts the dialogue. The text should be a single string. The default implementation uses `pdDialogue.process` to wrap and paginate the text. Text can be formatted with the playdate's [`*simple* _markup_`](https://sdk.play.date/1.13.7/Inside%20Playdate.html#f-graphics.drawText), though because of the way the text wrapping works `_each_ _word_ _should_ _have_ _its_ _own_ _tags_`!
+
 
 #### pdDialogueBox:getText()  
 #### pdDialogueBox:setPages(pages)  
