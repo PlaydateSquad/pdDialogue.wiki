@@ -132,6 +132,38 @@ Return a set of input handlers that will control the dialogue box. It should be 
 * `A`: speed up text if incomplete, else advance to the next page or line
 * `B`: skip to the end of the current page, else advance to the next page *and* skip to end of that line
 
+Want A and B to have the same behavior? Add this somewhere to your code (after you import the library):
+
+```lua
+
+function pdDialogueBox:getInputHandlers()
+    return {
+        AButtonDown = function()
+            self:setSpeed(2)
+            if self.dialogue_complete then
+                self:disable()
+            elseif self.line_complete then
+                self:nextPage()
+            end
+        end,
+        AButtonUp = function()
+            self:setSpeed(0.5)
+        end,
+        BButtonDown = function()
+            self:setSpeed(2)
+            if self.dialogue_complete then
+                self:disable()
+            elseif self.line_complete then
+                self:nextPage()
+            end
+        end,
+        BButtonUp = function()
+            self:setSpeed(0.5)
+        end
+    }
+end
+```
+
 ### pdDialogueBox:enable()  
 ### pdDialogueBox:disable()  
 
