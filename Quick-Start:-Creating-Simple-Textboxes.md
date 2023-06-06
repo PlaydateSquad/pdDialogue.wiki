@@ -46,6 +46,8 @@ function playdate.update()
 end
 ```
 
+Text can be formatted with the playdate's [`*simple* _markup_`](https://sdk.play.date/1.13.7/Inside%20Playdate.html#f-graphics.drawText), though because of the way the text wrapping works `_each_ _word_ _should_ _have_ _its_ _own_ _tags_`!
+
 Check out our [Examples](https://github.com/PizzaFuel/pdDialogue/tree/main/Examples) to see further ways to use this library.
 
 If you want to know about the detailed functionality of this library, then check out this [Wiki-Page](https://github.com/PizzaFuel/pdDialogue/wiki/Functions-Explained).
