@@ -14,7 +14,7 @@ Can you remember the pattern and beat the fish?
 ## HatTrick: Deluxe
 HatTrick is an action-adventure game where you explore an open overworld connecting multiple dungeons, caves, and other secrets. You play as a newly sprung-to-life Hat, who's not sure how he suddenly found himself alive, but he must make do to help a dear friend.
 
-![playdate-20230224-142457](https://user-images.githubusercontent.com/20021449/236692872-2ec5c07c-af0b-465d-95ef-e9b677284e9d.gif)
+![pdDialogue-HatTrick](https://github.com/PizzaFuel/pdDialogue/assets/20021449/55b58a21-8b60-47bf-ab08-20f2decb0e79)
 
 In-Development:
 
