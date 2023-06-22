@@ -4,8 +4,7 @@ In Beat Fish you beat fish... to the beat!
 But that's not all! In this game your memorization skills will also be tested. Some Notes will be hidden just out of sight.
 Can you remember the pattern and beat the fish?
 
-![Dialogue in Beat Fish](https://github.com/PizzaFuel/pdDialogue/assets/117737182/045d213c-c635-473b-8197-54654ccf6ea6)
-
+![Dialogue in Beat Fish](https://github.com/PizzaFuel/pdDialogue/assets/117737182/6b67b98a-f122-41dd-b06f-c916c053b388)
 
 * Developed by: PizzaDev (he/him)
 * Art by: The_LoFi_Boi (he/him)
