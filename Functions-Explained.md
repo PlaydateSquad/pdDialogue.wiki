@@ -49,6 +49,7 @@ It also includes the functions:
 * `drawPrompt`
 * `onOpen`
 * `onPageComplete`
+* `onNextPage`
 * `onDialogueComplete`
 * `onClose`
 
@@ -218,6 +219,10 @@ Called when the dialogue box is opened. Does nothing by default.
 ### pdDialogueBox:onPageComplete()  
 
 Called when the dialogue box finishes a page. Does nothing by default.
+
+### pdDialogueBox:onNextPage()
+
+Called when the dialogue box moves to the next page. Does nothing by default.
 
 ### pdDialogueBox:onDialogueComplete()  
 
